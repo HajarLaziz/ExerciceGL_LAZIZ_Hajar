@@ -1,1 +1,1 @@
-Validation : tests automatisés.
+Validation : lint Ruff obligatoire.
