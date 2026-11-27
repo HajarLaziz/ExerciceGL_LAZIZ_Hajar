@@ -1,5 +1,19 @@
 # VirusDiag — Génie logiciel et IA
 
+[![CI-CD](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/actions/workflows/ci-cd.yml)
+
+## Chapitre 7 : pipeline GitHub au push
+
+Le pipeline **lint → test → build → deploy** est défini dans
+[ci-cd.yml](.github/workflows/ci-cd.yml). Installer les outils avec
+`python -m pip install -r requirements.txt`, puis lancer `python -m pytest -v`.
+Le programme reste sans dépendance d'exécution externe ; requirements.txt
+contient les outils de validation et de construction.
+
+Voir [les étapes Git/CI-CD](docs/ci_cd.md),
+[les Pull Requests](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/pulls?q=is%3Apr)
+et [la distribution déployée](https://hajarlaziz.github.io/ExerciceGL_LAZIZ_Hajar/).
+
 ## Exécuter le projet
 
 ```bash
@@ -53,7 +67,7 @@ virus_diag/
     └── interface_clinique.py      # Démonstration en ligne de commande
 tests/                            # 14 tests automatisés
 docs/compte_rendu.md               # Justification des choix de conception
-.github/workflows/tests.yml       # Tests et démos sur Python 3.10 et 3.12
+.github/workflows/ci-cd.yml       # Lint, pytest, build et deploy sur Python 3.12
 ```
 
 Les fichiers `__init__.py`, omis du schéma, définissent les packages Python.
