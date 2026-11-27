@@ -70,7 +70,8 @@ résolution. L'historique à deux parents prouve la fusion des deux branches.
 Un test temporaire attend volontairement « Sain » pour le score 0.5, alors que
 l'énoncé exige « Infecté ». L'erreur concerne uniquement le test de démonstration,
 pas le code du diagnostic. Après observation de l'échec du job test et du blocage
-de build/deploy, cette attente est corrigée puis le test temporaire est retiré.
+de build/deploy, le test erroné temporaire est retiré. Le test permanent
+`test_exact_threshold_is_infected` vérifie déjà l'attente correcte « Infecté ».
 Le rapport de rendu contient les liens exacts vers ces exécutions.
 
 ## Documentation technique
