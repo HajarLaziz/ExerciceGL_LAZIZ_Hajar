@@ -101,8 +101,3 @@ Chaque étape correspond à un commit publié séparément sur `main` :
 Consulter [l'historique des commits](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/commits/main)
 ou exécuter `git log --oneline --reverse`.
 
-## Référence
-
-Pr. Soukaina Mjahed, *Cours GL - IA - FSSM - VF*, chapitre 5 :
-polymorphisme pages 133 et 140, architecture pages 142 à 146,
-exercice page 147. Le cours n'est pas redistribué dans ce dépôt.
