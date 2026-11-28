@@ -35,13 +35,13 @@ n'exécute pas le modèle Python et n'héberge pas un service de diagnostic.
 
 ## Organisation des branches
 
-`main` → `preproduction` → `codex/feature-ci-cd`.
+`main` → `preproduction` → `feature-ci-cd`.
 Une première PR intègre la fonctionnalité dans preproduction. Une seconde PR
 intègre preproduction dans main après réussite des vérifications.
 
 ## Simulation du conflit
 
-Les branches `codex/membre-a` et `codex/membre-b` sont issues du même commit
+Les branches `membre-a` et `membre-b` sont issues du même commit
 `b04b772`. Elles simulent deux membres, mais les commits sont tous réalisés avec
 le même compte ; il ne s'agit pas de deux collaborateurs réels.
 
@@ -52,7 +52,7 @@ Les deux modifications portent sur la même ligne de `docs/collaboration.txt` :
 Validation : tests pytest obligatoires.
 =======
 Validation : lint Ruff obligatoire.
->>>>>>> codex/membre-b
+>>>>>>> membre-b
 ```
 
 Après fusion de A, Git refuse automatiquement la fusion de B avec
