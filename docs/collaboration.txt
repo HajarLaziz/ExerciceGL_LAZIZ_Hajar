@@ -1,0 +1,1 @@
+Validation : lint Ruff et tests pytest obligatoires.

@@ -1,0 +1,81 @@
+name: CI-CD VirusDiag
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m ruff check .
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -v --junitxml=test-results.xml
+      - name: Conserver le rapport, même si un test échoue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-results
+          path: test-results.xml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m build
+      - name: Vérifier le paquet hors du dossier source
+        run: |
+          python -m venv /tmp/virus-diag-check
+          /tmp/virus-diag-check/bin/python -m pip install dist/*.whl
+          cd /tmp
+          /tmp/virus-diag-check/bin/virus-diag
+          /tmp/virus-diag-check/bin/virus-diag --model neural
+      - run: python scripts/build_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution-python
+          path: dist/*
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier la version validée
+        id: deployment
+        uses: actions/deploy-pages@v4
