@@ -53,6 +53,7 @@ jobs:
           cd /tmp
           /tmp/virus-diag-check/bin/virus-diag
           /tmp/virus-diag-check/bin/virus-diag --model neural
+          /tmp/virus-diag-check/bin/virus-diag --model svm
       - run: python scripts/build_site.py
       - uses: actions/upload-artifact@v4
         with:

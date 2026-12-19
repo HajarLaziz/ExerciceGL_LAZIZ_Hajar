@@ -2,6 +2,29 @@
 
 [![CI-CD](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/HajarLaziz/ExerciceGL_LAZIZ_Hajar/actions/workflows/ci-cd.yml)
 
+## Chapitre 9 — Builder et Strategy
+
+Trainer dirige VirusModelBuilder. Le produit VirusDiagnosisSystem délègue la prédiction
+à une stratégie Model et conserve la même règle de diagnostic après un changement.
+
+```python
+from virus_diag.core.dataset import Dataset
+from virus_diag.core.logistic_regression import LogisticRegression
+from virus_diag.core.svm import LinearSVM
+from virus_diag.pipeline.trainer import Trainer
+
+data = Dataset.from_csv("virus_diag/data/patient_data.csv")
+system = Trainer(LogisticRegression()).build_system(data)
+patient = {"temperature": 39.1, "toux": 1, "fatigue": 1}
+print(system.diagnose(patient))
+system.set_strategy(Trainer(LinearSVM()).train(data))
+print(system.diagnose(patient))
+```
+
+La commande `python -m virus_diag.app.interface_clinique --model svm` accepte
+aussi `logistic` et `neural`. Le score du SVM est une transformation de la marge,
+sans calibration probabiliste. Les données sont fictives.
+
 ## Chapitre 7 : pipeline GitHub au push
 
 Le pipeline **lint → test → build → deploy** est défini dans
@@ -65,7 +88,7 @@ virus_diag/
 └── app/
     ├── api.py                    # Façade Python, sans serveur HTTP
     └── interface_clinique.py      # Démonstration en ligne de commande
-tests/                            # 14 tests automatisés
+tests/                            # 20 tests automatisés
 docs/compte_rendu.md               # Justification des choix de conception
 .github/workflows/ci-cd.yml       # Lint, pytest, build et deploy sur Python 3.12
 ```
